@@ -27,12 +27,65 @@ const NAV_SERVICES = [
   { id: 'graphic-design', label: 'Graphic Design' },
 ];
 
+const findPostByIdOrTitle = (posts: BlogPost[], identifier: string) => {
+  if (!identifier) return null;
+  const decoded = decodeURIComponent(identifier).trim();
+  const lowerDecoded = decoded.toLowerCase();
+  
+  let found = posts.find(p => p.id === identifier || p.id === decoded);
+  if (found) return found;
+
+  found = posts.find(p => p.title === decoded || p.title.toLowerCase() === lowerDecoded);
+  if (found) return found;
+
+  found = posts.find(p => {
+    const postSlug = p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    const identSlug = lowerDecoded.replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    return postSlug === identSlug || p.title === identifier || encodeURIComponent(p.title) === identifier;
+  });
+
+  return found || null;
+};
+
 export default function App() {
+  // Helper to parse path on initial load or popstate
+  const getInitialRoute = () => {
+    const path = typeof window !== 'undefined' ? window.location.pathname.replace(/^\/+/g, '') : '';
+    if (path.startsWith('about')) return { section: 'about' as const, detail: null, post: null };
+    if (path.startsWith('services')) {
+      const parts = path.split('/');
+      return { section: 'services' as const, detail: parts[1] || null, post: null };
+    }
+    if (path.startsWith('portfolio')) return { section: 'portfolio' as const, detail: null, post: null };
+    if (path.startsWith('blog')) {
+      const parts = path.split('/');
+      const blogId = parts[1] || null;
+      let matchedPost: BlogPost | null = null;
+      if (blogId) {
+        const saved = localStorage.getItem('portfolio_blog_posts');
+        let posts = INITIAL_BLOG_POSTS;
+        if (saved) {
+          try {
+            posts = JSON.parse(saved) as BlogPost[];
+          } catch (e) {
+            posts = INITIAL_BLOG_POSTS;
+          }
+        }
+        matchedPost = findPostByIdOrTitle(posts, blogId);
+      }
+      return { section: 'blog' as const, detail: null, post: matchedPost };
+    }
+    if (path.startsWith('contact')) return { section: 'contact' as const, detail: null, post: null };
+    return { section: 'home' as const, detail: null, post: null };
+  };
+
+  const initialRoute = getInitialRoute();
+
   // Navigation & coordination states
-  const [currentSection, setCurrentSection] = useState<'home' | 'about' | 'services' | 'portfolio' | 'blog' | 'contact'>('home');
+  const [currentSection, setCurrentSection] = useState<'home' | 'about' | 'services' | 'portfolio' | 'blog' | 'contact'>(initialRoute.section);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [calculatedQuoteSubject, setCalculatedQuoteSubject] = useState('');
-  const [selectedServiceDetail, setSelectedServiceDetail] = useState<string | null>(null);
+  const [selectedServiceDetail, setSelectedServiceDetail] = useState<string | null>(initialRoute.detail);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [mobileHomeOpen, setMobileHomeOpen] = useState(false);
@@ -136,7 +189,7 @@ export default function App() {
   });
 
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
+  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(initialRoute.post);
 
   // Persistence effects
   useEffect(() => {
@@ -221,13 +274,85 @@ export default function App() {
 
   }, [currentSection, selectedServiceDetail, selectedProject, selectedPost]);
 
+  // Sync state with browser address bar
+  useEffect(() => {
+    let newPath = '/';
+    if (currentSection === 'about') {
+      newPath = '/about';
+    } else if (currentSection === 'services') {
+      newPath = selectedServiceDetail ? `/services/${selectedServiceDetail}` : '/services';
+    } else if (currentSection === 'portfolio') {
+      newPath = '/portfolio';
+    } else if (currentSection === 'blog') {
+      newPath = selectedPost ? `/blog/${encodeURIComponent(selectedPost.title)}` : '/blog';
+    } else if (currentSection === 'contact') {
+      newPath = '/contact';
+    }
+
+    if (window.location.pathname !== newPath) {
+      window.history.pushState(null, '', newPath);
+    }
+  }, [currentSection, selectedServiceDetail, selectedPost]);
+
+  // Listen to browser Back/Forward navigation
+  useEffect(() => {
+    const handlePopState = () => {
+      const path = window.location.pathname.replace(/^\/+/g, '');
+      if (path.startsWith('about')) {
+        setCurrentSection('about');
+        setSelectedServiceDetail(null);
+        setSelectedPost(null);
+      } else if (path.startsWith('services')) {
+        setCurrentSection('services');
+        const parts = path.split('/');
+        setSelectedServiceDetail(parts[1] || null);
+        setSelectedPost(null);
+      } else if (path.startsWith('portfolio')) {
+        setCurrentSection('portfolio');
+        setSelectedServiceDetail(null);
+        setSelectedPost(null);
+      } else if (path.startsWith('blog')) {
+        setCurrentSection('blog');
+        setSelectedServiceDetail(null);
+        const parts = path.split('/');
+        const blogId = parts[1] || null;
+        if (blogId) {
+          const matchedPost = findPostByIdOrTitle(blogPosts, blogId);
+          setSelectedPost(matchedPost);
+        } else {
+          setSelectedPost(null);
+        }
+      } else if (path.startsWith('contact')) {
+        setCurrentSection('contact');
+        setSelectedServiceDetail(null);
+        setSelectedPost(null);
+      } else {
+        setCurrentSection('home');
+        setSelectedServiceDetail(null);
+        setSelectedPost(null);
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+    };
+  }, [blogPosts]);
+
   // Section transition helper ensuring smooth scrolls
-  const handleNavigate = (section: 'home' | 'about' | 'services' | 'portfolio' | 'blog' | 'contact', serviceId?: string) => {
+  const handleNavigate = (
+    section: 'home' | 'about' | 'services' | 'portfolio' | 'blog' | 'contact',
+    serviceId?: string,
+    keepSelectedPost = false
+  ) => {
     setCurrentSection(section);
     if (section === 'services' && serviceId) {
       setSelectedServiceDetail(serviceId);
     } else if (section === 'services') {
       setSelectedServiceDetail(null);
+    }
+    if (!keepSelectedPost) {
+      setSelectedPost(null);
     }
     setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -653,7 +778,7 @@ export default function App() {
             }}
             onSelectPost={(post) => {
               incrementPostViews(post);
-              handleNavigate('blog');
+              handleNavigate('blog', undefined, true);
             }}
           />
         )}

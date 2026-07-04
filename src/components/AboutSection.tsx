@@ -11,10 +11,10 @@ interface AboutSectionProps {
 export default function AboutSection({ experiences, skills, onAddSkill }: AboutSectionProps) {
   const [activeCategory, setActiveCategory] = useState<'all' | 'frontend' | 'backend' | 'design' | 'tools'>('all');
   const [customBiography, setCustomBiography] = useState(
-    `We are a results-driven digital solutions company focused on helping businesses grow through technology, design, and innovation. Our goal is simple to provide smart, reliable, and scalable solutions that solve real business challenges.\n\n` +
+    `We are a results-driven digital solutions company focused on helping businesses grow through technology, design, and innovation. Our goal is simple—to provide smart, reliable, and scalable solutions that solve real business challenges.\n\n` +
     `We specialize in website development, custom web applications, automation systems, and digital marketing. By combining strategy, design, and technology, we help businesses improve efficiency, attract customers, and increase revenue.\n\n` +
-    `At our core, we believe technology should work for you not complicate your operations. That’s why we take time to understand your business, your goals, and your challenges before building solutions tailored specifically to your needs.\n\n` +
-    `We don’t just deliver projects we build long-term partnerships. From the initial idea to ongoing support, we are committed to helping your business succeed and grow in a competitive digital landscape.\n\n` +
+    `At our core, we believe technology should work for you—not complicate your operations. That’s why we take time to understand your business, your goals, and your challenges before building solutions tailored specifically to your needs.\n\n` +
+    `We don’t just deliver projects—we build long-term partnerships. From the initial idea to ongoing support, we are committed to helping your business succeed and grow in a competitive digital landscape.\n\n` +
     `Our Mission\nTo empower businesses with innovative digital solutions that drive growth, efficiency, and long-term success.\n\n` +
     `Our Vision\nTo be a trusted technology partner for businesses looking to scale and thrive in the digital world.`
   );
