@@ -173,8 +173,9 @@ export default function ContactSection({
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="block text-[10px] uppercase font-mono text-slate-500 font-bold">Your Name</label>
+                <label htmlFor="contact-name" className="block text-[10px] uppercase font-mono text-slate-500 font-bold">Your Name</label>
                 <input
+                  id="contact-name"
                   type="text"
                   required
                   value={formData.name}
@@ -185,8 +186,9 @@ export default function ContactSection({
               </div>
 
               <div className="space-y-1">
-                <label className="block text-[10px] uppercase font-mono text-slate-500 font-bold">Email Coordinates</label>
+                <label htmlFor="contact-email" className="block text-[10px] uppercase font-mono text-slate-500 font-bold">Email Coordinates</label>
                 <input
+                  id="contact-email"
                   type="email"
                   required
                   value={formData.email}
@@ -198,8 +200,9 @@ export default function ContactSection({
             </div>
 
             <div className="space-y-1">
-              <label className="block text-[10px] uppercase font-mono text-slate-500 font-bold">Subject Theme</label>
+              <label htmlFor="contact-subject" className="block text-[10px] uppercase font-mono text-slate-500 font-bold">Subject Theme</label>
               <input
+                id="contact-subject"
                 type="text"
                 required
                 value={formData.subject}
@@ -210,8 +213,9 @@ export default function ContactSection({
             </div>
 
             <div className="space-y-1">
-              <label className="block text-[10px] uppercase font-mono text-slate-500 font-bold">Detailed Requirements Specs</label>
+              <label htmlFor="contact-message" className="block text-[10px] uppercase font-mono text-slate-500 font-bold">Detailed Requirements Specs</label>
               <textarea
+                id="contact-message"
                 required
                 value={formData.message}
                 onChange={(e) => setFormData((prev) => ({ ...prev, message: e.target.value }))}

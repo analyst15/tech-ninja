@@ -442,13 +442,14 @@ export default function App() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           
           {/* Logo Brand */}
-          <div
+          <button
             onClick={() => handleNavigate('home')}
-            className="cursor-pointer group select-none"
+            className="cursor-pointer group select-none text-left"
             id="navbar-brand-logo"
+            aria-label="Tech Ninja Home"
           >
             <Logo />
-          </div>
+          </button>
 
           {/* Regular Desktop Links Grid */}
           <nav className="hidden lg:flex items-center gap-1 bg-slate-100/60 p-1 rounded-xl border border-slate-150 relative" id="desktop-links">
@@ -559,8 +560,9 @@ export default function App() {
           <div className="flex lg:hidden select-none">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors"
+              className="p-3 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors"
               id="mobile-drawer-toggle"
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -589,19 +591,21 @@ export default function App() {
         <div className="space-y-6">
           {/* Header Brand & Close Button */}
           <div className="flex items-center justify-between">
-            <div
+            <button
               onClick={() => {
                 handleNavigate('home');
                 setMobileMenuOpen(false);
               }}
-              className="cursor-pointer group"
+              className="cursor-pointer group text-left"
+              aria-label="Tech Ninja Home"
             >
               <Logo inverse={true} />
-            </div>
+            </button>
             <button
               onClick={() => setMobileMenuOpen(false)}
-              className="p-2 rounded-full bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800 active:scale-95 transition-all cursor-pointer"
+              className="p-3 rounded-full bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800 active:scale-95 transition-all cursor-pointer"
               id="close-drawer-btn"
+              aria-label="Close navigation menu"
             >
               <X className="w-5 h-5" />
             </button>
@@ -617,8 +621,8 @@ export default function App() {
             
             {/* HOME SECTION (Simple Link) */}
             <div className="border-b border-slate-800/80 pb-3">
-              <div
-                className="flex items-center justify-between py-1 cursor-pointer group"
+              <button
+                className="flex w-full items-center justify-between py-2.5 cursor-pointer group text-left"
                 onClick={() => {
                   handleNavigate('home');
                   setMobileMenuOpen(false);
@@ -627,13 +631,13 @@ export default function App() {
                 <span className={`text-[15px] font-sans font-bold tracking-wide transition-colors ${currentSection === 'home' ? 'text-indigo-400' : 'text-slate-100 group-hover:text-indigo-400'}`}>
                   Home
                 </span>
-              </div>
+              </button>
             </div>
 
             {/* ABOUT SECTION (Simple Link) */}
             <div className="border-b border-slate-800/80 pb-3">
-              <div
-                className="flex items-center justify-between py-1 cursor-pointer group"
+              <button
+                className="flex w-full items-center justify-between py-2.5 cursor-pointer group text-left"
                 onClick={() => {
                   handleNavigate('about');
                   setMobileMenuOpen(false);
@@ -642,13 +646,13 @@ export default function App() {
                 <span className={`text-[15px] font-sans font-bold tracking-wide transition-colors ${currentSection === 'about' ? 'text-indigo-400' : 'text-slate-100 group-hover:text-indigo-400'}`}>
                   About Us
                 </span>
-              </div>
+              </button>
             </div>
 
             {/* SERVICES SECTION */}
             <div className="border-b border-slate-800/80 pb-3">
-              <div
-                className="flex items-center justify-between py-1 cursor-pointer group"
+              <button
+                className="flex w-full items-center justify-between py-2.5 cursor-pointer group text-left"
                 onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
               >
                 <span className={`text-[15px] font-sans font-bold tracking-wide transition-colors ${currentSection === 'services' ? 'text-indigo-400' : 'text-slate-100 group-hover:text-indigo-400'}`}>
@@ -657,7 +661,7 @@ export default function App() {
                 <span className="text-indigo-400 text-lg font-mono font-bold select-none pr-1">
                   {mobileServicesOpen ? '−' : '+'}
                 </span>
-              </div>
+              </button>
               {mobileServicesOpen && (
                 <div className="pl-3 mt-2.5 space-y-2 border-l border-l-slate-800/80 max-h-[180px] overflow-y-auto animate-fade-in">
                   {NAV_SERVICES.map((srv) => (
@@ -682,8 +686,8 @@ export default function App() {
 
             {/* PORTFOLIO SECTION (Simple Link) */}
             <div className="border-b border-slate-800/80 pb-3">
-              <div
-                className="flex items-center justify-between py-1 cursor-pointer group"
+              <button
+                className="flex w-full items-center justify-between py-2.5 cursor-pointer group text-left"
                 onClick={() => {
                   handleNavigate('portfolio');
                   setMobileMenuOpen(false);
@@ -692,13 +696,13 @@ export default function App() {
                 <span className={`text-[15px] font-sans font-bold tracking-wide transition-colors ${currentSection === 'portfolio' ? 'text-indigo-400' : 'text-slate-100 group-hover:text-indigo-400'}`}>
                   Portfolio
                 </span>
-              </div>
+              </button>
             </div>
 
             {/* BLOG SECTION */}
             <div className="border-b border-slate-800/80 pb-3">
-              <div
-                className="flex items-center justify-between py-1 cursor-pointer group"
+              <button
+                className="flex w-full items-center justify-between py-2.5 cursor-pointer group text-left"
                 onClick={() => setMobileBlogOpen(!mobileBlogOpen)}
               >
                 <span className={`text-[15px] font-sans font-bold tracking-wide transition-colors ${currentSection === 'blog' ? 'text-indigo-400' : 'text-slate-100 group-hover:text-indigo-400'}`}>
@@ -707,7 +711,7 @@ export default function App() {
                 <span className="text-indigo-400 text-lg font-mono font-bold select-none pr-1">
                   {mobileBlogOpen ? '−' : '+'}
                 </span>
-              </div>
+              </button>
               {mobileBlogOpen && (
                 <div className="pl-3 mt-2.5 space-y-2 border-l border-l-slate-800/80 animate-fade-in">
                   <button
@@ -734,8 +738,8 @@ export default function App() {
 
             {/* CONTACT SECTION (Simple Link) */}
             <div className="border-b border-slate-800/80 pb-3">
-              <div
-                className="flex items-center justify-between py-1 cursor-pointer group"
+              <button
+                className="flex w-full items-center justify-between py-2.5 cursor-pointer group text-left"
                 onClick={() => {
                   handleNavigate('contact');
                   setMobileMenuOpen(false);
@@ -744,7 +748,7 @@ export default function App() {
                 <span className={`text-[15px] font-sans font-bold tracking-wide transition-colors ${currentSection === 'contact' ? 'text-indigo-400' : 'text-slate-100 group-hover:text-indigo-400'}`}>
                   Contact Us
                 </span>
-              </div>
+              </button>
             </div>
 
           </nav>

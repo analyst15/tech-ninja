@@ -58,7 +58,7 @@ export default function Footer({ currentSection, onNavigate }: FooterProps) {
           <div className="md:col-span-3 space-y-4">
             <h4 className="text-xs uppercase font-mono tracking-widest text-slate-400 font-semibold">Social Coordinates</h4>
             
-            <div className="flex gap-3 text-slate-350">
+            <div className="flex gap-3 text-slate-300">
               <a
                 href="https://www.facebook.com/profile.php?id=61573337693120"
                 target="_blank"
@@ -84,14 +84,14 @@ export default function Footer({ currentSection, onNavigate }: FooterProps) {
         </div>
 
         {/* Bottom Credits row */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-sans">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-sans">
           <div className="flex items-center gap-1" id="footer-copyright-container">
             <span>© 2026 Tech Ninja</span>
           </div>
 
           <button
             onClick={handleScrollToTop}
-            className="inline-flex items-center gap-1 text-slate-405 hover:text-white transition-colors bg-slate-900 border border-slate-800 hover:border-slate-700 px-3 py-1.5 rounded-lg text-[11px] font-bold"
+            className="inline-flex items-center gap-1 text-slate-300 hover:text-white transition-colors bg-slate-900 border border-slate-800 hover:border-slate-700 px-3 py-1.5 rounded-lg text-[11px] font-bold"
             id="scroll-to-top-footer"
           >
             <span>Back to Top</span>

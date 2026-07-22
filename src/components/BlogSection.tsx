@@ -111,6 +111,7 @@ export default function BlogSection({
               src={selectedPost.imageUrl}
               alt={selectedPost.title}
               referrerPolicy="no-referrer"
+              decoding="async"
               className="w-full h-full object-cover"
             />
           </div>
@@ -185,8 +186,9 @@ export default function BlogSection({
               <form onSubmit={(e) => handleCommentSubmit(e, selectedPost.id)} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
-                    <label className="block text-[10px] uppercase font-mono text-slate-500 font-medium">Your Name</label>
+                    <label htmlFor="comment-author-name" className="block text-[10px] uppercase font-mono text-slate-500 font-medium">Your Name</label>
                     <input
+                      id="comment-author-name"
                       type="text"
                       required
                       value={commentName}
@@ -198,8 +200,9 @@ export default function BlogSection({
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-[10px] uppercase font-mono text-slate-500 font-medium">Comment or Question Details</label>
+                  <label htmlFor="comment-details-text" className="block text-[10px] uppercase font-mono text-slate-500 font-medium">Comment or Question Details</label>
                   <textarea
+                    id="comment-details-text"
                     required
                     value={commentContent}
                     onChange={(e) => setCommentContent(e.target.value)}
@@ -271,6 +274,7 @@ export default function BlogSection({
                 placeholder="Search articles by text..."
                 className="w-full text-xs font-sans bg-white border border-slate-200 rounded-lg pl-9 pr-3 py-2 text-slate-800 focus:outline-hidden focus:ring-1 focus:ring-indigo-500"
                 id="blog-search-query"
+                aria-label="Search blog articles"
               />
             </div>
           </section>
@@ -278,10 +282,10 @@ export default function BlogSection({
           {/* Blog Feed Grid */}
           <section className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="articles-feed-grid">
             {filteredPosts.map((post) => (
-              <article
+              <button
                 key={post.id}
-                className="group bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-xs hover:shadow-md transition-all flex flex-col justify-between cursor-pointer"
                 onClick={() => onSelectPost(post)}
+                className="group bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-xs hover:shadow-md transition-all flex flex-col justify-between cursor-pointer text-left w-full focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
               >
                 <div>
                   <div className="relative aspect-video w-full overflow-hidden bg-slate-50">
@@ -289,6 +293,8 @@ export default function BlogSection({
                       src={post.imageUrl}
                       alt={post.title}
                       referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-101 transition-transform duration-500"
                     />
                     <div className="absolute top-4 left-4 px-2.5 py-1 rounded-md bg-slate-900/80 text-white text-[10px] font-bold tracking-widest uppercase">
@@ -321,7 +327,7 @@ export default function BlogSection({
                   </span>
                 </div>
 
-              </article>
+              </button>
             ))}
 
             {filteredPosts.length === 0 && (

@@ -25,15 +25,15 @@ export default function HomeSection({
 
   const slides = [
     {
-      url: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=2000",
+      url: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=1200",
       alt: "Corporate Technology Consulting Workshop"
     },
     {
-      url: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000",
+      url: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1200",
       alt: "Cyber Digital Network Infrastructure"
     },
     {
-      url: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&q=80&w=2000",
+      url: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&q=80&w=1200",
       alt: "Collaborative Software Development & Design Layout"
     }
   ];
@@ -233,6 +233,9 @@ export default function HomeSection({
               src={slide.url}
               alt={slide.alt}
               referrerPolicy="no-referrer"
+              fetchPriority={idx === 0 ? "high" : undefined}
+              loading={idx === 0 ? undefined : "lazy"}
+              decoding="async"
               className={`absolute inset-0 w-full h-full object-cover object-center mix-blend-luminosity transition-opacity duration-1000 ease-in-out ${
                 idx === activeSlide ? 'opacity-35' : 'opacity-0'
               }`}
@@ -652,6 +655,8 @@ export default function HomeSection({
                       src={service.imageUrl} 
                       alt={service.title}
                       referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
@@ -667,8 +672,7 @@ export default function HomeSection({
                 <div className="bg-white flex-1 p-5 sm:p-6 flex flex-col justify-between border-t border-slate-100 text-slate-900">
                   <div className="space-y-2">
                     <h3 
-                      onClick={() => onNavigate('services', service.title.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-'))}
-                      className="text-lg sm:text-xl font-black text-slate-900 font-sans hover:text-indigo-600 transition-colors cursor-pointer inline-block leading-snug"
+                      className="text-lg sm:text-xl font-black text-slate-900 font-sans leading-snug"
                     >
                       {service.title}
                     </h3>
@@ -704,6 +708,8 @@ export default function HomeSection({
           <img 
             src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80" 
             alt="Consultant Support"
+            loading="lazy"
+            decoding="async"
             className="absolute inset-y-0 right-0 w-3/4 object-cover object-left opacity-90 mix-blend-lighten"
             referrerPolicy="no-referrer"
           />
@@ -1036,6 +1042,7 @@ export default function HomeSection({
                 <button 
                   onClick={() => setIsVideoModalOpen(true)}
                   className="w-16 h-16 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shadow-lg shadow-indigo-600/40 transition-all hover:scale-110 active:scale-95 cursor-pointer z-10"
+                  aria-label="Play client success video"
                   title="Watch Client Success Video"
                 >
                   <Play className="w-6 h-6 text-white fill-white ml-1" />

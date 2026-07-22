@@ -616,6 +616,8 @@ export default function ServicesSection({
                     src={service.imageUrl || 'https://images.unsplash.com/photo-1626379616459-b2ce1d9decbc?auto=format&fit=crop&w=600&q=80'} 
                     alt={service.title}
                     referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/20 via-transparent to-transparent pointer-events-none" />
@@ -631,8 +633,7 @@ export default function ServicesSection({
               <div className="bg-white flex-1 p-5 sm:p-6 flex flex-col justify-between border-t border-slate-100 text-slate-900">
                 <div className="space-y-2">
                   <h3 
-                    onClick={() => onSelectServiceDetail?.(getDetailedServiceKey(service.id))}
-                    className="text-lg sm:text-xl font-black text-slate-900 font-sans hover:text-indigo-600 transition-colors cursor-pointer inline-block leading-snug"
+                    className="text-lg sm:text-xl font-black text-slate-900 font-sans leading-snug"
                   >
                     {service.title}
                   </h3>

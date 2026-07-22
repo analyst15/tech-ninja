@@ -35,7 +35,15 @@ export default function PortfolioSection({
         {filteredProjects.map((project) => (
           <div
             key={project.id}
-            className="group bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-xs hover:shadow-md transition-all flex flex-col justify-between cursor-pointer"
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onSelectProject(project);
+              }
+            }}
+            className="group bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-xs hover:shadow-md transition-all flex flex-col justify-between cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
             onClick={() => onSelectProject(project)}
           >
             <div>
@@ -44,6 +52,8 @@ export default function PortfolioSection({
                   src={project.imageUrl}
                   alt={project.title}
                   referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500"
                 />
                 
@@ -110,6 +120,7 @@ export default function PortfolioSection({
                 src={selectedProject.imageUrl}
                 alt={selectedProject.title}
                 referrerPolicy="no-referrer"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               <button
