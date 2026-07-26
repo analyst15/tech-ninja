@@ -94,7 +94,7 @@ export default function App() {
 
   // Data states backed by persistence
   const [projects, setProjects] = useState<Project[]>(() => {
-    const saved = localStorage.getItem('portfolio_projects_v5');
+    const saved = localStorage.getItem('portfolio_projects_v7');
     if (saved) {
       try {
         const parsed = JSON.parse(saved) as Project[];
@@ -122,10 +122,10 @@ export default function App() {
               merged.splice(i, 0, initProj);
             }
           });
-          localStorage.setItem('portfolio_projects_v5', JSON.stringify(merged));
+          localStorage.setItem('portfolio_projects_v7', JSON.stringify(merged));
           return merged;
         }
-        localStorage.setItem('portfolio_projects_v5', JSON.stringify(syncedParsed));
+        localStorage.setItem('portfolio_projects_v7', JSON.stringify(syncedParsed));
         return syncedParsed;
       } catch (e) {
         return INITIAL_PROJECTS;
@@ -193,7 +193,7 @@ export default function App() {
 
   // Persistence effects
   useEffect(() => {
-    localStorage.setItem('portfolio_projects_v5', JSON.stringify(projects));
+    localStorage.setItem('portfolio_projects_v7', JSON.stringify(projects));
   }, [projects]);
 
   useEffect(() => {

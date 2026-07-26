@@ -44,6 +44,32 @@ export const INITIAL_SKILLS: Skill[] = [
 
 export const INITIAL_PROJECTS: Project[] = [
   {
+    id: 'keiyian-farm',
+    title: 'Keiyian Farm',
+    category: 'web',
+    description: 'An agricultural management and digital showcase platform engineered for sustainable farm operations and produce catalog tracking.',
+    detailedDescription: 'Keiyian Farm is a modern, responsive agricultural showcase and farm management platform. Engineered with React, TypeScript, Tailwind CSS, and Vite to deliver high performance, intuitive navigation, and clean produce catalog presentation for sustainable agricultural operations.',
+    techStack: ['React', 'TypeScript', 'Tailwind', 'Vite'],
+    imageUrl: 'https://firebasestorage.googleapis.com/v0/b/tech-ninja-3bb20.firebasestorage.app/o/Project%20Screenshots%2FKeiyian.png?alt=media&token=1ec4fd2e-8e3f-4631-af83-3dd0f11582da',
+    demoUrl: 'https://keiyianfarm.co.ke/',
+    githubUrl: 'https://github.com/example/keiyian-farm',
+    featured: true,
+    duration: '2 Weeks'
+  },
+  {
+    id: 'itravel',
+    title: 'iTravel',
+    category: 'web',
+    description: 'A feature-rich travel exploration and itinerary planning platform designed for seamless tour booking and destination discovery.',
+    detailedDescription: 'iTravel is a high-performance travel and tourism web application engineered with React, TypeScript, Tailwind CSS, and Vite. Features intuitive search, destination showcases, interactive tour itineraries, and responsive booking interfaces optimized for fast page loads and smooth user experience.',
+    techStack: ['React', 'TypeScript', 'Tailwind', 'Vite'],
+    imageUrl: 'https://firebasestorage.googleapis.com/v0/b/tech-ninja-3bb20.firebasestorage.app/o/Project%20Screenshots%2FiTravel.png?alt=media&token=d23b6aa8-42e5-48e4-bc16-82f0c7ac13b7',
+    demoUrl: 'https://itravel.ilearn-global.com/',
+    githubUrl: 'https://github.com/example/itravel',
+    featured: true,
+    duration: '2.5 Weeks'
+  },
+  {
     id: 'ilearn',
     title: 'iLearn',
     category: 'web',
