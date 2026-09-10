@@ -44,6 +44,19 @@ export const INITIAL_SKILLS: Skill[] = [
 
 export const INITIAL_PROJECTS: Project[] = [
   {
+    id: 'elimisha-it-ticketing',
+    title: 'Elimisha IT Ticketing',
+    category: 'web',
+    description: 'A comprehensive IT support ticketing and helpdesk workflow system engineered for rapid issue resolution and asset tracking.',
+    detailedDescription: 'Elimisha IT Ticketing is a full-featured IT support ticket and incident management platform. Engineered with React, TypeScript, Tailwind CSS, and Vite, it streamlines technical assistance requests, priority escalation, status lifecycle tracking, and equipment issue triage for educational and organizational operations.',
+    techStack: ['React', 'TypeScript', 'Tailwind', 'Vite'],
+    imageUrl: 'https://firebasestorage.googleapis.com/v0/b/tech-ninja-3bb20.firebasestorage.app/o/Project%20Screenshots%2FIT%20Ticketing.PNG?alt=media&token=694c481e-0984-42f1-81e9-f195667dea84',
+    demoUrl: 'https://it.elimishawatoto.org/',
+    githubUrl: 'https://github.com/example/elimisha-it-ticketing',
+    featured: true,
+    duration: '2 Weeks'
+  },
+  {
     id: 'keiyian-farm',
     title: 'Keiyian Farm',
     category: 'web',
