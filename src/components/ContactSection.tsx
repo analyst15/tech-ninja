@@ -66,10 +66,14 @@ export default function ContactSection({
         })
       });
 
-      const result = await response.json();
+      const contentType = response.headers.get('content-type') || '';
+      const result = contentType.includes('application/json') ? await response.json() : null;
 
-      if (!response.ok || !result.success) {
-        throw new Error(result.error || 'Failed to send details via server SMTP.');
+      if (!response.ok || !result?.success) {
+        setFormErr(
+          result?.error || 'Failed to send inquiry. Please email info@techninja.co.ke directly.'
+        );
+        return;
       }
 
       // Submit up to App state for local display cache
@@ -88,10 +92,9 @@ export default function ContactSection({
         message: ''
       });
 
-      setSuccessMsg('Your inquiry has been successfully sent to alxokeyo15@gmail.com!');
+      setSuccessMsg('Your inquiry has been successfully sent');
     } catch (err: any) {
-      console.error('SMTP Transmission Error:', err);
-      setFormErr(err?.message || 'Failed to connect to SMTP mail server. Please try again.');
+      setFormErr(err?.message || 'Failed to connect to mail server. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -105,7 +108,7 @@ export default function ContactSection({
         <span className="text-xs uppercase font-mono tracking-widest text-indigo-600 font-bold">Connect with us</span>
         <h2 className="text-3xl font-extrabold text-slate-900 font-sans tracking-tight">Initiate a Consultation</h2>
         <p className="text-sm text-slate-500 font-sans max-w-xl">
-          Interested in a customized quote estimate, systems optimization audit, or dedicated full-stack contract support? Drop a message below.
+          Need a website, want to improve your current system, or looking for a quote on your next project? Send us a message below and we will get back to you soon.
         </p>
       </section>
 
@@ -153,7 +156,7 @@ export default function ContactSection({
             </div>
           </div>
 
-          {/* Secure signal */}
+          {/* Secure signal
           <div className="bg-slate-900 text-white rounded-2xl p-6 border border-slate-800 space-y-3.5">
             <div className="flex items-center gap-2 text-indigo-300">
               <BadgeCheck className="w-5 h-5 text-indigo-300" />
@@ -163,17 +166,18 @@ export default function ContactSection({
               We secure custom databases locally. No credentials or payload message details are sent over public networks without explicit HTTPS transport wraps.
             </p>
           </div>
+          */}
 
         </div>
 
         {/* Right: Message Form */}
         <div className="md:col-span-7 bg-white p-6 md:p-8 rounded-3xl border border-slate-100 shadow-sm space-y-6">
-          <h3 className="text-md font-bold text-slate-900 tracking-tight font-sans">Corporate Inquiry Form</h3>
+          <h3 className="text-md font-bold text-slate-900 tracking-tight font-sans">Inquiry Form</h3>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label htmlFor="contact-name" className="block text-[10px] uppercase font-mono text-slate-500 font-bold">Your Name</label>
+                <label htmlFor="contact-name" className="block text-[10px] uppercase font-mono text-slate-500 font-bold">Name</label>
                 <input
                   id="contact-name"
                   type="text"
@@ -181,12 +185,11 @@ export default function ContactSection({
                   value={formData.name}
                   onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
                   className="w-full text-xs font-sans bg-slate-50 border border-slate-205 rounded-xl px-3.5 py-2.5 text-slate-850 focus:outline-hidden focus:ring-1 focus:ring-indigo-500"
-                  placeholder="e.g. Rachel Peterson"
                 />
               </div>
 
               <div className="space-y-1">
-                <label htmlFor="contact-email" className="block text-[10px] uppercase font-mono text-slate-500 font-bold">Email Coordinates</label>
+                <label htmlFor="contact-email" className="block text-[10px] uppercase font-mono text-slate-500 font-bold">Email</label>
                 <input
                   id="contact-email"
                   type="email"
@@ -194,13 +197,12 @@ export default function ContactSection({
                   value={formData.email}
                   onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))}
                   className="w-full text-xs font-sans bg-slate-50 border border-slate-205 rounded-xl px-3.5 py-2.5 text-slate-855 focus:outline-hidden"
-                  placeholder="e.g. rachel@example.com"
                 />
               </div>
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="contact-subject" className="block text-[10px] uppercase font-mono text-slate-500 font-bold">Subject Theme</label>
+              <label htmlFor="contact-subject" className="block text-[10px] uppercase font-mono text-slate-500 font-bold">Subject</label>
               <input
                 id="contact-subject"
                 type="text"
@@ -208,12 +210,11 @@ export default function ContactSection({
                 value={formData.subject}
                 onChange={(e) => setFormData((prev) => ({ ...prev, subject: e.target.value }))}
                 className="w-full text-xs font-sans bg-slate-50 border border-slate-205 rounded-xl px-3.5 py-2.5 text-slate-850 focus:outline-hidden"
-                placeholder="e.g. NextJS App Redesign Estimate"
               />
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="contact-message" className="block text-[10px] uppercase font-mono text-slate-500 font-bold">Detailed Requirements Specs</label>
+              <label htmlFor="contact-message" className="block text-[10px] uppercase font-mono text-slate-500 font-bold">Message</label>
               <textarea
                 id="contact-message"
                 required
@@ -221,15 +222,25 @@ export default function ContactSection({
                 onChange={(e) => setFormData((prev) => ({ ...prev, message: e.target.value }))}
                 rows={4}
                 className="w-full text-xs font-sans bg-slate-50 border border-slate-205 rounded-xl p-3.5 text-slate-850 focus:outline-hidden"
-                placeholder="Describe scope, targeted timelines, styling wishes, and standard deliverables..."
               />
             </div>
 
             {/* Error messaging bar */}
             {formErr && (
-              <div className="flex items-center gap-2 p-3 rounded-lg text-rose-700 bg-rose-50 border border-rose-100 text-xs font-medium animate-fade-in">
-                <AlertCircle className="w-4 h-4 shrink-0" />
-                <span>{formErr}</span>
+              <div className="flex flex-col gap-2 p-3 rounded-lg text-rose-700 bg-rose-50 border border-rose-100 text-xs font-medium animate-fade-in">
+                <div className="flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>{formErr}</span>
+                </div>
+                {formData.name.trim() && formData.message.trim() && (
+                  <a
+                    href={`mailto:info@techninja.co.ke?subject=${encodeURIComponent(formData.subject.trim() || 'Website Inquiry')}&body=${encodeURIComponent(`Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\n\n${formData.message.trim()}`)}`}
+                    className="inline-flex items-center gap-1.5 self-start ml-6 text-[11px] font-bold text-indigo-700 hover:text-indigo-800 underline"
+                  >
+                    <Mail className="w-3.5 h-3.5" />
+                    <span>Send via your email app instead</span>
+                  </a>
+                )}
               </div>
             )}
 
@@ -250,12 +261,12 @@ export default function ContactSection({
               {isSubmitting ? (
                 <>
                   <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                  <span>Sending inquiry via SMTP...</span>
+                  <span>Sending message...</span>
                 </>
               ) : (
                 <>
                   <Send className="w-4 h-4" />
-                  <span>Send Secure Message</span>
+                  <span>Send Message</span>
                 </>
               )}
             </button>

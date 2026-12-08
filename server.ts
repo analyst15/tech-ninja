@@ -40,55 +40,110 @@ async function startServer() {
     );
   });
 
+  const escapeHtml = (value: string): string =>
+    value
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+
+  const sanitizeHeader = (value: string): string =>
+    value.replace(/[\r\n]+/g, " ").trim();
+
   // API endpoint for submitting contact form requests
   app.post("/api/contact", async (req, res) => {
     try {
-      const { name, email, phone, company, projectType, budget, message } = req.body;
+      const { name, email, phone, company, projectType, budget, message } = req.body ?? {};
 
-      if (!name || !email || !message) {
+      if (
+        typeof name !== "string" ||
+        typeof email !== "string" ||
+        typeof message !== "string" ||
+        !name.trim() ||
+        !email.trim() ||
+        !message.trim()
+      ) {
         return res.status(400).json({
           success: false,
           error: "Name, email, and message are required fields.",
         });
       }
 
-      // Configure Nodemailer with SMTP credentials provided
-      const smtpHost = process.env.SMTP_HOST || "smtp.gmail.com";
-      const smtpPort = parseInt(process.env.SMTP_PORT || "587");
-      const smtpUser = process.env.SMTP_USER || "techanalyst41@gmail.com";
-      const smtpPass = process.env.SMTP_PASS || "techanalyst41@gmail.com";
-      const recipient = process.env.CONTACT_RECIPIENT || "alxokeyo15@gmail.com";
+      const trimmedName = sanitizeHeader(name).slice(0, 150);
+      const trimmedEmail = sanitizeHeader(email).slice(0, 254);
+      const trimmedPhone = typeof phone === "string" ? phone.trim().slice(0, 50) : "";
+      const trimmedCompany = typeof company === "string" ? company.trim().slice(0, 150) : "";
+      const trimmedProjectType =
+        typeof projectType === "string" ? sanitizeHeader(projectType).slice(0, 200) : "";
+      const trimmedBudget = typeof budget === "string" ? budget.trim().slice(0, 100) : "";
+      const trimmedMessage = message.trim().slice(0, 5000);
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(trimmedEmail)) {
+        return res.status(400).json({
+          success: false,
+          error: "Please provide a valid email address.",
+        });
+      }
+
+      // Configure Nodemailer with SMTP credentials from environment variables
+      const stripWrappingQuotes = (val?: string) =>
+        (val || "").trim().replace(/^["']|["']$/g, "").trim();
+
+      const smtpHost = stripWrappingQuotes(process.env.SMTP_HOST) || "smtp.gmail.com";
+      const smtpPort = Number.parseInt(stripWrappingQuotes(process.env.SMTP_PORT) || "587", 10);
+      const smtpUser = stripWrappingQuotes(process.env.SMTP_USER);
+      const rawSmtpPass = stripWrappingQuotes(process.env.SMTP_PASS);
+      // Gmail App Passwords are displayed with spaces (e.g. "abcd efgh ijkl mnop")
+      const smtpPass = smtpHost.toLowerCase().includes("gmail.com")
+        ? rawSmtpPass.replace(/\s+/g, "")
+        : rawSmtpPass;
+      const recipient = stripWrappingQuotes(process.env.CONTACT_RECIPIENT) || "info@techninja.co.ke";
+
+      if (!smtpUser || !smtpPass || smtpPass === smtpUser) {
+        return res.status(500).json({
+          success: false,
+          code: "SMTP_NOT_CONFIGURED",
+          error:
+            "Email sending is not configured with a valid password yet. Set SMTP_USER and SMTP_PASS (use a 16-character Google App Password for Gmail) in your environment secrets, or email info@techninja.co.ke directly.",
+        });
+      }
 
       const transporter = nodemailer.createTransport({
         host: smtpHost,
-        port: smtpPort,
+        port: Number.isNaN(smtpPort) ? 587 : smtpPort,
         secure: smtpPort === 465,
         auth: {
           user: smtpUser,
           pass: smtpPass,
         },
-        tls: {
-          // Do not fail on invalid certificates
-          rejectUnauthorized: false
-        }
       });
+
+      const safeName = escapeHtml(trimmedName);
+      const safeEmail = escapeHtml(trimmedEmail);
+      const safePhone = escapeHtml(trimmedPhone || "Not specified");
+      const safeCompany = escapeHtml(trimmedCompany || "Not specified");
+      const safeProjectType = escapeHtml(trimmedProjectType || "General Consultation");
+      const safeBudget = escapeHtml(trimmedBudget || "Not specified");
+      const safeMessage = escapeHtml(trimmedMessage);
 
       // Prepare an elegant HTML layout for the email
       const mailOptions = {
-        from: `"${name}" <${smtpUser}>`, // SMTP authentication typically requires sender to match user
-        replyTo: email,
+        from: `"${trimmedName.replace(/"/g, "")}" <${smtpUser}>`,
+        replyTo: trimmedEmail,
         to: recipient,
-        subject: `New Enterprise Inquiry: ${projectType || "General Consultation"} from ${name}`,
+        subject: `New Enterprise Inquiry: ${trimmedProjectType || "General Consultation"} from ${trimmedName}`,
         text: `
-Name: ${name}
-Email: ${email}
-Phone: ${phone || "N/A"}
-Company: ${company || "N/A"}
-Project Type: ${projectType || "N/A"}
-Budget Range: ${budget || "N/A"}
+Name: ${trimmedName}
+Email: ${trimmedEmail}
+Phone: ${trimmedPhone || "N/A"}
+Company: ${trimmedCompany || "N/A"}
+Project Type: ${trimmedProjectType || "N/A"}
+Budget Range: ${trimmedBudget || "N/A"}
 
 Message:
-${message}
+${trimmedMessage}
         `,
         html: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 8px; background-color: #f8fafc;">
@@ -97,33 +152,33 @@ ${message}
             <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
               <tr>
                 <td style="padding: 8px 0; font-weight: bold; color: #475569; width: 150px;">Name:</td>
-                <td style="padding: 8px 0; color: #0f172a;">${name}</td>
+                <td style="padding: 8px 0; color: #0f172a;">${safeName}</td>
               </tr>
               <tr>
                 <td style="padding: 8px 0; font-weight: bold; color: #475569;">Email:</td>
-                <td style="padding: 8px 0; color: #0f172a;"><a href="mailto:${email}" style="color: #4f46e5; text-decoration: none;">${email}</a></td>
+                <td style="padding: 8px 0; color: #0f172a;"><a href="mailto:${encodeURIComponent(trimmedEmail)}" style="color: #4f46e5; text-decoration: none;">${safeEmail}</a></td>
               </tr>
               <tr>
                 <td style="padding: 8px 0; font-weight: bold; color: #475569;">Phone:</td>
-                <td style="padding: 8px 0; color: #0f172a;">${phone || "Not specified"}</td>
+                <td style="padding: 8px 0; color: #0f172a;">${safePhone}</td>
               </tr>
               <tr>
                 <td style="padding: 8px 0; font-weight: bold; color: #475569;">Company:</td>
-                <td style="padding: 8px 0; color: #0f172a;">${company || "Not specified"}</td>
+                <td style="padding: 8px 0; color: #0f172a;">${safeCompany}</td>
               </tr>
               <tr>
                 <td style="padding: 8px 0; font-weight: bold; color: #475569;">Project Type:</td>
-                <td style="padding: 8px 0; color: #0f172a; font-weight: bold;">${projectType || "General Consultation"}</td>
+                <td style="padding: 8px 0; color: #0f172a; font-weight: bold;">${safeProjectType}</td>
               </tr>
               <tr>
                 <td style="padding: 8px 0; font-weight: bold; color: #475569;">Est. Budget:</td>
-                <td style="padding: 8px 0; color: #0f172a; color: #059669; font-weight: bold;">${budget || "Not specified"}</td>
+                <td style="padding: 8px 0; color: #059669; font-weight: bold;">${safeBudget}</td>
               </tr>
             </table>
 
             <div style="margin-top: 20px; padding: 15px; background-color: #ffffff; border-left: 4px solid #4f46e5; border-radius: 4px;">
               <h4 style="margin-top: 0; margin-bottom: 10px; color: #1e293b;">Inquiry Message:</h4>
-              <p style="color: #334155; line-height: 1.6; white-space: pre-wrap; margin: 0;">${message}</p>
+              <p style="color: #334155; line-height: 1.6; white-space: pre-wrap; margin: 0;">${safeMessage}</p>
             </div>
 
             <p style="font-size: 11px; color: #94a3b8; margin-top: 30px; border-top: 1px solid #e2e8f0; padding-top: 15px; text-align: center;">
@@ -141,11 +196,25 @@ ${message}
         message: "Your message has been sent successfully!",
       });
     } catch (error: any) {
-      console.error("Error sending dynamic contact email via SMTP:", error);
+      const isAuthError =
+        error?.code === "EAUTH" ||
+        error?.responseCode === 535 ||
+        String(error?.message || "").includes("535");
+
+      if (isAuthError) {
+        console.warn("SMTP authentication rejected (535). Verify SMTP_USER and SMTP_PASS.");
+        return res.status(500).json({
+          success: false,
+          code: "SMTP_AUTH_FAILED",
+          error:
+            "Mail server rejected the configured login. For Gmail, set SMTP_PASS to a 16-character Google App Password (with 2-Step Verification enabled), or email info@techninja.co.ke directly.",
+        });
+      }
+
+      console.warn("Contact email delivery failed:", error?.code || "UNKNOWN_ERROR");
       return res.status(500).json({
         success: false,
-        error: "Failed to send email. Check your SMTP configuration or try again.",
-        details: error?.message || "",
+        error: "Failed to send email. Please try again later or email info@techninja.co.ke directly.",
       });
     }
   });
