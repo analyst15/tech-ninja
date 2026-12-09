@@ -44,6 +44,32 @@ export const INITIAL_SKILLS: Skill[] = [
 
 export const INITIAL_PROJECTS: Project[] = [
   {
+    id: 'la-consultancy',
+    title: 'LA Consultancy',
+    category: 'web',
+    description: 'A modern corporate advisory and business consultancy platform designed for clear service discovery, client trust, and consultation booking.',
+    detailedDescription: 'LA Consultancy is a responsive business advisory and professional services web platform. Built with React, JSX, Vite, and Tailwind CSS, it showcases core consultancy practices, organizational insights, and streamlined client engagement workflows with fast loading speeds.',
+    techStack: ['React', 'JSX', 'Vite', 'Tailwind'],
+    imageUrl: 'https://firebasestorage.googleapis.com/v0/b/tech-ninja-3bb20.firebasestorage.app/o/Project%20Screenshots%2FLA%20Consultancy.png?alt=media&token=bd5f25de-38a0-409d-b13c-3b4e7fdb48a1',
+    demoUrl: 'https://laconsultancy.co.ke/',
+    githubUrl: 'https://github.com/example/la-consultancy',
+    featured: true,
+    duration: '2 Weeks'
+  },
+  {
+    id: 'lafole-academy',
+    title: 'Lafole Academy',
+    category: 'web',
+    description: 'An engaging academic institution portal crafted for student admissions, curriculum highlights, and school community updates.',
+    detailedDescription: 'Lafole Academy is a fast, accessible educational institution website engineered with React, JSX, Vite, and Tailwind CSS. It provides structured program overviews, admissions guidance, campus highlights, and responsive navigation across desktop and mobile devices.',
+    techStack: ['React', 'JSX', 'Vite', 'Tailwind'],
+    imageUrl: 'https://firebasestorage.googleapis.com/v0/b/tech-ninja-3bb20.firebasestorage.app/o/Project%20Screenshots%2FLafole.png?alt=media&token=d257bb71-055f-48e1-a171-83e8b4215324',
+    demoUrl: 'https://lafole.net/',
+    githubUrl: 'https://github.com/example/lafole-academy',
+    featured: true,
+    duration: '2 Weeks'
+  },
+  {
     id: 'elimisha-it-ticketing',
     title: 'Elimisha IT Ticketing',
     category: 'web',
